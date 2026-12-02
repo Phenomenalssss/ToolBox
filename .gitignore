@@ -1,0 +1,17 @@
+# Microsoft Word documents
+*.docx
+~$*.docx
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/

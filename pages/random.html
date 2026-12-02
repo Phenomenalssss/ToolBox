@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Генератор случайного текста">
+    <title>ToolBox</title>
+    <link rel="stylesheet" href="style_random.css">
+    <link rel="icon" href="../image/logo.png" type="image/png">
+</head>
+<body>
+
+    <div class="glow-circle"></div>
+
+    <!-- Шапка -->
+    <div id="header">
+        <a href="../main.html" class="logo-and-text">
+            <img src="../image/logo.png" class="logo" alt="Logo">
+            <p class="title">ToolBox</p>
+        </a>
+
+        <div id="navigator">
+            <a href="text_processing.html" class="nav-text">Обработка текста</a>
+            <a href="mathematics_and_statistics.html" class="nav-text">Математика и статистика</a>
+            <a href="web_design.html" class="nav-text">Web-дизайн</a>
+            <a href="graphics.html" class="nav-text">Графика</a>
+            <a href="date_and_time.html" class="nav-text">Дата и время</a>
+        </div>
+    </div>
+
+    <p class="function-text">Генератор случайного текста</p>
+
+    <div id="main">
+
+        <!-- Настройки генерации -->
+        <div class="card settings-card">
+
+            <p class="card-title">Настройки генерации</p>
+
+            <div class="setting-group">
+                <label for="sentence-count">Количество предложений</label>
+                <input type="number" id="sentence-count" class="field"
+                       min="1" max="50" value="5">
+            </div>
+
+            <div class="setting-group">
+                <label for="text-length">Количество слов в предложении</label>
+                <select id="text-length" class="field">
+                    <option value="short">Короткие</option>
+                    <option value="medium" selected>Средние</option>
+                    <option value="long">Длинные</option>
+                </select>
+            </div>
+
+            <div class="setting-group">
+                <label for="topic">Тематика текста</label>
+                <select id="topic" class="field">
+                    <option value="general">Общая</option>
+                    <option value="study">Образование</option>
+                    <option value="technology">Технологии</option>
+                    <option value="travel">Путешествия</option>
+                </select>
+            </div>
+
+            <div class="divider"></div>
+
+            <p class="card-subtitle">Дополнительные настройки</p>
+
+            <label class="checkbox-setting">
+                <input type="checkbox" id="capital-letter" checked>
+                Заглавная буква
+            </label>
+
+            <label class="checkbox-setting">
+                <input type="checkbox" id="punctuation" checked>
+                Знаки препинания
+            </label>
+
+            <button class="action" id="generate-text">
+                Сгенерировать текст
+            </button>
+
+        </div>
+
+        <!-- Словари фраз -->
+        <div class="card dictionary-card">
+
+            <p class="card-title">Словари фраз</p>
+
+            <div class="setting-group">
+                <label for="category">Категория фраз</label>
+                <select id="category" class="field">
+                    <option value="beginnings">Начало предложения</option>
+                    <option value="subjects">Подлежащие</option>
+                    <option value="actions">Действия</option>
+                    <option value="continuations">Продолжения</option>
+                </select>
+            </div>
+
+            <textarea id="dictionary-input"
+                      placeholder="Введите фразы, каждую с новой строки..."></textarea>
+
+            <div class="button-grid">
+                <button class="small-action" id="add-phrase">
+                    Добавить фразы
+                </button>
+
+                <button class="small-action" id="clear-phrases">
+                    Очистить категорию
+                </button>
+            </div>
+
+            <div class="divider"></div>
+
+            <p class="card-subtitle">Содержимое словаря</p>
+
+            <div id="dictionary-list">
+                <!-- Здесь будут отображаться фразы -->
+            </div>
+
+        </div>
+
+        <!-- Результат -->
+        <div class="card result-card">
+
+            <p class="card-title">Результат генерации</p>
+
+            <textarea id="result"
+                      placeholder="Здесь появится сгенерированный текст..."
+                      readonly></textarea>
+
+            <div class="result-info">
+                <span>Количество слов: <span id="word-count">0</span></span>
+                <span>Символов: <span id="character-count">0</span></span>
+            </div>
+
+            <div class="button-grid">
+                <button class="small-action" id="copy-result">
+                    Копировать
+                </button>
+
+                <button class="small-action" id="clear-result">
+                    Очистить
+                </button>
+            </div>
+
+            <button class="action" id="repeat-generation">
+                Сгенерировать снова
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="script_random.js"></script>
+
+</body>
+</html>

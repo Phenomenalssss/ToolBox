@@ -1,0 +1,1015 @@
+
+/* ==========================================
+   ОСНОВНЫЕ НАСТРОЙКИ
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: white;
+    overflow: hidden;
+
+    background-image:
+        linear-gradient(to right,
+            rgba(0, 0, 0, 0.85),
+            rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.85)),
+        linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.45),
+            transparent 35%,
+            rgba(0, 0, 0, 0.65)),
+        url("../image/background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+
+/* ==========================================
+   СИНЕЕ СВЕЧЕНИЕ
+========================================== */
+
+.glow-circle {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(0, 4, 255, 0.7);
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: 1;
+    transform: translate(-50%, -50%);
+    transition: left 4s ease-in-out, top 4s ease-in-out;
+}
+
+
+/* ==========================================
+   ШАПКА САЙТА
+========================================== */
+
+#header {
+    height: 90px;
+    display: flex;
+    flex-direction: row;
+    padding: 10px 40px;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.logo-and-text {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.logo-and-text:hover {
+    transform: scale(1.05);
+}
+
+.logo-and-text:hover .logo {
+    transform: scaleX(-1);
+}
+
+.logo {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    transition: all 0.3s ease;
+}
+
+.title {
+    color: white;
+    font-size: 30px;
+    margin: 0 0 0 10px;
+    font-weight: 700;
+    z-index: 2;
+}
+
+/* Навигатор */
+
+#navigator {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 2;
+}
+
+.nav-text {
+    display: block;
+    color: white;
+    font-weight: 300;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    text-decoration: none;
+    opacity: 0.5;
+    white-space: nowrap;
+    margin: 0;
+}
+
+.nav-text:hover {
+    opacity: 1;
+}
+
+.nav-text::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -2px;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background-color: rgba(0, 4, 255, 0.7);
+    transition: width 0.3s ease-out;
+}
+
+.nav-text:hover::after {
+    width: 100%;
+}
+
+/* ==========================================
+   НАЗВАНИЕ СТРАНИЦЫ
+========================================== */
+
+.function-text {
+    position: relative;
+    z-index: 1;
+
+    text-align: center;
+    font-size: 24px;
+    font-weight: 500;
+
+    margin: 5px 0 15px;
+}
+
+
+/* ==========================================
+   ОСНОВНАЯ СЕТКА
+========================================== */
+
+#main {
+    position: relative;
+    z-index: 1;
+
+    display: grid;
+
+    grid-template-columns: 245px minmax(400px, 1fr) 260px;
+
+    gap: 18px;
+
+    padding: 0 30px 5px;
+
+    height: calc(100vh - 145px);
+    min-height: 0;
+    align-items: stretch;
+}
+
+
+/* ==========================================
+   ОБЩИЙ СТИЛЬ КАРТОЧЕК
+========================================== */
+
+.card {
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 25px;
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+}
+
+.card-heading h2,
+.calendar-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.card-heading > span {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+
+/* ==========================================
+   ЛЕВАЯ КАРТОЧКА — СПИСОК РЕСУРСОВ
+========================================== */
+
+.resources-card {
+    gap: 10px;
+}
+
+.resource-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.resource-item {
+    min-height: 65px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 9px;
+
+    border: 1px solid transparent;
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, 0.04);
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.resource-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.resource-item.selected {
+    background: rgba(0, 132, 255, 0.14);
+    border-color: rgba(0, 145, 255, 0.65);
+}
+
+.resource-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 11px;
+
+    background: rgba(0, 132, 255, 0.2);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.resource-info {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.resource-name {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.resource-description {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.resource-status {
+    margin-left: auto;
+
+    font-size: 10px;
+    white-space: nowrap;
+
+    padding: 5px 7px;
+    border-radius: 8px;
+}
+
+.resource-status.free {
+    color: #70e2ad;
+    background: rgba(40, 190, 120, 0.13);
+}
+
+.resource-status.occupied {
+    color: #ff8585;
+    background: rgba(220, 65, 65, 0.14);
+}
+
+.main-action {
+    width: 100%;
+    min-height: 42px;
+
+    border: 1px solid rgba(0, 145, 255, 0.65);
+    border-radius: 12px;
+
+    background: rgba(0, 120, 255, 0.15);
+
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.main-action:hover {
+    background: rgba(0, 120, 255, 0.3);
+    border-color: #168cff;
+}
+
+.resources-card > .main-action {
+    margin-top: auto;
+}
+
+
+/* ==========================================
+   ЦЕНТРАЛЬНАЯ КАРТОЧКА — КАЛЕНДАРЬ
+========================================== */
+
+.calendar-card {
+    padding: 20px;
+    gap: 15px;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.calendar-subtitle {
+    margin: 6px 0 0;
+
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.month-navigation {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#current-month {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.arrow-button {
+    width: 29px;
+    height: 29px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 9px;
+
+    background: rgba(255, 255, 255, 0.07);
+
+    color: white;
+    font-size: 20px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.arrow-button:hover {
+    background: rgba(0, 132, 255, 0.25);
+    border-color: #168cff;
+}
+
+
+/* ==========================================
+   ЛЕГЕНДА КАЛЕНДАРЯ
+========================================== */
+
+.calendar-legend {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    flex-wrap: wrap;
+}
+
+.calendar-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+}
+
+.free-dot {
+    background: #278c68;
+}
+
+.occupied-dot {
+    background: #a84949;
+}
+
+.selected-dot {
+    background: #168cff;
+}
+
+
+/* ==========================================
+   ТАБЛИЦА КАЛЕНДАРЯ
+========================================== */
+
+.calendar-wrapper {
+    flex: 1;
+    min-height: 0;
+
+    overflow: auto;
+
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#calendar-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 3px;
+
+    table-layout: fixed;
+}
+
+#calendar-table th,
+#calendar-table td {
+    text-align: center;
+    padding: 7px 2px;
+
+    font-size: 10px;
+}
+
+#calendar-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+
+    background: #202333;
+
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 500;
+}
+
+#calendar-table .room-column {
+    width: 65px;
+}
+
+#calendar-table tbody td {
+    height: 39px;
+}
+
+#calendar-table tbody td:first-child {
+    color: white;
+    font-weight: 600;
+
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 6px;
+}
+
+#calendar-table td.free-cell {
+    background: rgba(39, 140, 104, 0.55);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+#calendar-table td.occupied-cell {
+    background: rgba(168, 73, 73, 0.65);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#calendar-table td.free-cell:hover {
+    background: rgba(0, 145, 255, 0.65);
+}
+
+#calendar-table td.selected-cell {
+    background: #168cff;
+    outline: 1px solid white;
+}
+
+
+/* ==========================================
+   НИЖНЯЯ ЧАСТЬ КАЛЕНДАРЯ
+========================================== */
+
+.calendar-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+
+/* ==========================================
+   ПРАВАЯ КАРТОЧКА — БРОНИРОВАНИЕ
+========================================== */
+
+.booking-card {
+    gap: 15px;
+}
+
+.booking-card .card-heading {
+    margin-bottom: 0;
+}
+
+.booking-icon {
+    font-size: 22px !important;
+    color: #168cff !important;
+}
+
+.selected-resource {
+    padding: 13px;
+
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.field-label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.selected-room {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 10px;
+}
+
+#selected-room-number {
+    font-size: 25px;
+    font-weight: 600;
+}
+
+#selected-room-type {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.selected-resource .resource-status {
+    display: inline-block;
+    margin: 0;
+}
+
+
+/* ==========================================
+   ФОРМА БРОНИРОВАНИЯ
+========================================== */
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.form-group input {
+    width: 100%;
+    height: 39px;
+
+    padding: 0 10px;
+
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 10px;
+
+    outline: none;
+
+    background: rgba(0, 0, 0, 0.2);
+
+    color: white;
+    font-family: inherit;
+    font-size: 11px;
+
+    color-scheme: dark;
+    transition: 0.2s;
+}
+
+.form-group input:focus {
+    border-color: #168cff;
+    background: rgba(0, 100, 255, 0.08);
+}
+
+.form-group input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+
+/* ==========================================
+   ИТОГ БРОНИРОВАНИЯ
+========================================== */
+
+.booking-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 12px 0;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.booking-summary strong {
+    color: white;
+    font-size: 12px;
+}
+
+.secondary-action {
+    width: 100%;
+    min-height: 39px;
+
+    border: 1px solid rgba(220, 75, 75, 0.4);
+    border-radius: 12px;
+
+    background: rgba(220, 65, 65, 0.1);
+
+    color: #ff9999;
+    font-family: inherit;
+    font-size: 11px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.secondary-action:hover {
+    background: rgba(220, 65, 65, 0.23);
+}
+
+.booking-message {
+    margin-top: auto;
+
+    padding: 11px;
+
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   АДАПТАЦИЯ ПО ВЫСОТЕ
+========================================== */
+
+@media (max-height: 800px) {
+    #main {
+        height: calc(100vh - 135px);
+        padding-bottom: 5px;
+    }
+
+    .function-text {
+        margin: 0 0 10px;
+        font-size: 21px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .calendar-card {
+        gap: 10px;
+    }
+
+    .resource-item {
+        min-height: 58px;
+    }
+
+    .booking-form {
+        gap: 9px;
+    }
+
+    #calendar-table tbody td {
+        height: 34px;
+    }
+}
+
+
+/* ==========================================
+   АДАПТАЦИЯ ПО ШИРИНЕ
+========================================== */
+
+@media (max-width: 1250px) {
+    #header {
+        padding: 10px 25px;
+    }
+
+    #navigator {
+        gap: 12px;
+    }
+
+    .nav-text {
+        font-size: 13px;
+    }
+
+    #main {
+        grid-template-columns: 210px minmax(350px, 1fr) 230px;
+        gap: 12px;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .card {
+        padding: 13px;
+    }
+
+    .resource-status {
+        font-size: 9px;
+        padding: 4px 5px;
+    }
+}
+
+
+/* ==========================================
+   МОБИЛЬНАЯ ВЕРСИЯ
+========================================== */
+
+@media (max-width: 850px) {
+    html, body {
+        height: auto;
+        min-height: 100%;
+    }
+
+    body {
+        overflow: auto;
+    }
+
+    #header {
+        height: auto;
+        min-height: 80px;
+
+        flex-wrap: wrap;
+        gap: 15px;
+
+        padding: 10px 20px;
+    }
+
+    .logo {
+        width: 55px;
+        height: 55px;
+    }
+
+    .title {
+        font-size: 24px;
+    }
+
+    #navigator {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 7px;
+    }
+
+    .nav-text {
+        font-size: 12px;
+    }
+
+    .function-text {
+        margin: 15px 0;
+        font-size: 20px;
+    }
+
+    #main {
+        height: auto;
+
+        display: flex;
+        flex-direction: column;
+
+        padding: 0 15px 5px;
+        gap: 15px;
+    }
+
+    .card {
+        height: auto;
+        min-height: 300px;
+    }
+
+    .resources-card {
+        min-height: 350px;
+    }
+
+    .calendar-card {
+        min-height: 450px;
+    }
+
+    .booking-card {
+        min-height: 450px;
+    }
+
+    .calendar-wrapper {
+        min-height: 250px;
+    }
+
+    #calendar-table {
+        min-width: 550px;
+    }
+}
+
+/* ==========================================
+   ИСПРАВЛЕНИЕ РАЗМЕРОВ СТРАНИЦЫ
+========================================== */
+
+/* Основная область */
+#main {
+    height: calc(100vh - 165px);
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Левая карточка */
+.resources-card {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.resource-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+/* Правая карточка */
+.booking-card {
+    min-height: 0;
+    overflow-y: auto;
+}
+
+/* Немного уменьшаем расстояния в форме */
+.booking-form {
+    gap: 9px;
+}
+
+.form-group {
+    gap: 5px;
+}
+
+.selected-resource {
+    padding: 10px;
+}
+
+.booking-summary {
+    padding: 9px 0;
+}
+
+/* Компактнее элементы списка номеров */
+.resource-item {
+    min-height: 58px;
+    padding: 7px;
+}
+
+.resource-icon {
+    width: 36px;
+    height: 36px;
+}
+
+/* Полосы прокрутки */
+.resource-list::-webkit-scrollbar,
+.booking-card::-webkit-scrollbar {
+    width: 4px;
+}
+
+.resource-list::-webkit-scrollbar-thumb,
+.booking-card::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+
+/* ==========================================
+   АДАПТАЦИЯ НА НЕБОЛЬШИХ ЭКРАНАХ
+========================================== */
+
+@media (max-width: 1450px) {
+    #header {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .title {
+        font-size: 26px;
+    }
+}
+
+@media (max-height: 800px) {
+    #main {
+        height: calc(100vh - 150px);
+    }
+
+    .function-text {
+        margin: 0 0 10px;
+        font-size: 20px;
+    }
+
+    .card {
+        padding: 13px;
+    }
+
+    .card-heading {
+        margin-bottom: 12px;
+    }
+
+    .calendar-card {
+        gap: 9px;
+    }
+
+    .booking-card {
+        gap: 10px;
+    }
+
+    .booking-form {
+        gap: 7px;
+    }
+
+    .form-group input {
+        height: 35px;
+    }
+
+    .main-action,
+    .secondary-action {
+        min-height: 35px;
+    }
+}
+
+/* Прошедшие дни */
+#calendar-table td.past-cell {
+    background: rgba(255, 255, 255, 0.025);
+    color: rgba(255, 255, 255, 0.2);
+    cursor: not-allowed;
+}
+
+.arrow-button:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+}
+
+.arrow-button:disabled:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.15);
+}

@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Построение фракталов">
+    <title>ToolBox</title>
+
+    <link rel="stylesheet" href="style_graphics.css">
+    <link rel="icon" href="../image/logo.png" type="image/png">
+</head>
+<body>
+
+    <div class="glow-circle"></div>
+
+    <div id="header">
+        <a href="../main.html" class="logo-and-text">
+            <img src="../image/logo.png" class="logo" alt="Logo">
+            <p class="title">ToolBox</p>
+        </a>
+
+        <div id="navigator">
+            <a href="text_processing.html" class="nav-text">Обработка текста</a>
+            <a href="mathematics_and_statistics.html" class="nav-text">Математика и статистика</a>
+            <a href="web_design.html" class="nav-text">Web-дизайн</a>
+            <a href="random.html" class="nav-text">Случайная генерация</a>
+            <a href="date_and_time.html" class="nav-text">Дата и время</a>
+        </div>
+    </div>
+
+    <p class="function-text">Построение фракталов</p>
+
+    <div id="main">
+
+        <!-- Настройки -->
+        <div class="card settings-card">
+            <p class="card-title">Настройки построения</p>
+
+            <div class="setting-group">
+                <label for="fractal-type">Тип фрактала</label>
+                <select id="fractal-type" class="field">
+                    <option value="sierpinski">Треугольник Серпинского</option>
+                    <option value="koch">Снежинка Коха</option>
+                    <option value="tree">Дерево Пифагора</option>
+                    <option value="mandelbrot">Множество Мандельброта</option>
+                    <option value="julia">Множество Жюлиа</option>
+                    <option value="hilbert">Кривая Гильберта</option>
+                    <option value="dragon">Кривая дракона</option>
+                    <option value="levy">Кривая Леви</option>
+                </select>
+            </div>
+
+            <div class="setting-group">
+                <label for="depth">
+                    Глубина рекурсии:
+                    <span id="depth-value">5</span>
+                </label>
+                <input type="range" id="depth" min="1" max="10" value="5">
+            </div>
+
+            <div class="setting-group">
+                <label for="fractal-color">Цвет фрактала</label>
+                <input type="color" id="fractal-color" value="#2864ff">
+            </div>
+
+            <div class="setting-group" id="angle-group">
+                <label for="tree-angle">
+                    Угол ветвления:
+                    <span id="angle-value">45°</span>
+                </label>
+                <input type="range" id="tree-angle" min="15" max="75" value="45">
+            </div>
+
+            <div class="divider"></div>
+
+            <button class="small-action" id="reset">Сбросить настройки</button>
+        </div>
+
+
+        <!-- Область построения -->
+        <div class="card canvas-card">
+            <div class="canvas-header">
+                <p class="card-title">Область построения</p>
+                <span id="fractal-name">Треугольник Серпинского</span>
+            </div>
+
+            <div id="canvas-container">
+                <canvas id="fractal-canvas"></canvas>
+            </div>
+
+            <div class="canvas-footer">
+                <button class="small-action" id="download">Сохранить изображение</button>
+            </div>
+        </div>
+
+
+        <!-- Информация -->
+        <div class="card info-card">
+            <p class="card-title">Информация</p>
+
+            <div class="info-item">
+                <span class="info-label">Тип фрактала</span>
+                <span class="info-value" id="info-type">Серпинский</span>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Глубина</span>
+                <span class="info-value" id="info-depth">5</span>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Количество элементов</span>
+                <span class="info-value" id="info-elements">0</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <p class="card-subtitle">О фракталах</p>
+
+            <p class="description" id="fractal-description">
+                Треугольник Серпинского — фрактал, состоящий из повторяющихся
+                треугольных фигур. Каждая новая итерация создаёт более
+                детализированную структуру.
+            </p>
+
+            <div class="divider"></div>
+
+            <p class="card-subtitle">Управление</p>
+            <p class="hint">
+                Изменяй параметры построения и нажимай кнопку
+                «Построить фрактал», чтобы увидеть результат.
+            </p>
+        </div>
+
+    </div>
+
+    <script src="script_graphics.js"></script>
+</body>
+</html>

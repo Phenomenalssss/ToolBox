@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <title>ToolBox</title>
+	<link rel="stylesheet" type="text/css" href="style_mathematics_and_statistics.css"/>
+    <link rel="icon" href="../image/logo.png" type="image/png">
+</head>
+<body>
+    <div class="glow-circle"></div>
+	<div id="header">
+        <a href="../main.html" class="logo-and-text">
+            <img src="../image/logo.png" class="logo" alt="Logo">
+            <p class="title">ToolBox</p>
+        </a>
+        <div id="navigator">
+            <a href="text_processing.html" class="nav-text">Обработка текста</a>
+            <a href="web_design.html" class="nav-text">Web-дизайн</a>
+            <a href="random.html" class="nav-text">Случайная генерация</a>
+            <a href="graphics.html" class="nav-text">Графика</a>
+            <a href="date_and_time.html" class="nav-text">Дата и время</a>
+        </div>
+    </div>
+    <p class="function-text">Сервис для работы с дробями</p>
+    <div id="main">
+        <div class="card-one">
+            <p class="main-radio-button-text">Выберите действие:</p>
+            <div class="radio-buttons">
+                <div class="radio-group">
+                    <div class="functions">
+                        <label class="radio-option">
+                            <input type="radio" name="operation" value="add" checked>
+                            <span>Сложение</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="operation" value="sub">
+                            <span>Вычитание</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="operation" value="multiply">
+                            <span>Умножение</span>
+                        </label>
+                    </div>
+                    <div class="functions">
+                        <label class="radio-option">
+                            <input type="radio" name="operation" value="division">
+                            <span>Деление</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="operation" value="reduction to common denominator">
+                            <span>Приведение к общему знаменателю</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="operation" value="reduction">
+                            <span>Сокращение дроби</span>
+                        </label>
+                    </div>
+                    <div class="functions">
+                        <label class="radio-option">
+                            <input type="radio" name="operation" value="into decimal">
+                            <span>В десятичную</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="operation" value="into mixed number">
+                            <span>В смешанное число</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="operation" value="rounding">
+                            <span>Округление</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-two">
+            <div class="fractions">
+                <div class="fraction">
+                    <input id="fraction-one-up" type="number" name="numerator" class="numerator">
+                    <div class="line"></div>
+                    <input id="fraction-one-down" type="number" name="numerator" class="numerator">
+                </div>
+                <p class="symbol-main">+</p>
+                <div class="fraction-two">
+                    <input id="fraction-two-up" type="number" name="numerator" class="numerator">
+                    <div class="line"></div>
+                    <input id="fraction-two-down" type="number" name="numerator" class="numerator">
+                </div>
+                <p class="symbol">=</p>
+                <div id="number-container">
+                    <input id="number" type="number" name="numerator" class="numerator" readonly>
+                </div>
+                <div class="fraction-result">
+                    <input id="numerator-one" type="number" name="numerator" class="numerator" readonly>
+                    <div id="line" class="line"></div>
+                    <input id="numerator-two" type="number" name="numerator" class="numerator" readonly>
+                </div>
+                <p class="symbol-two">,</p>
+                <div class="fraction-result-two">
+                    <input id="numerator-one-two" type="number" name="numerator" class="numerator" readonly>
+                    <div id="line" class="line"></div>
+                    <input id="numerator-two-two" type="number" name="numerator" class="numerator" readonly>
+                </div>
+            </div>
+            <div class="buttons">
+                <button class="action" onclick="action()">Выполнить действие</button>
+            </div>
+        </div>    
+    </div>
+</div>
+<script src="script_mathematics_and_statistics.js"></script>
+</body>
+</html>

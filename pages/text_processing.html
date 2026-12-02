@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <title>ToolBox</title>
+	<link rel="stylesheet" type="text/css" href="style_text_processing.css"/>
+    <link rel="icon" href="../image/logo.png" type="image/png">
+</head>
+<body>
+    <div class="glow-circle"></div>
+	<div id="header">
+        <a href="../main.html" class="logo-and-text">
+            <img src="../image/logo.png" class="logo" alt="Logo">
+            <p class="title">ToolBox</p>
+        </a>
+        <div id="navigator">
+            <a href="mathematics_and_statistics.html" class="nav-text">Математика и статистика</a>
+            <a href="web_design.html" class="nav-text">Web-дизайн</a>
+            <a href="random.html" class="nav-text">Случайная генерация</a>
+            <a href="graphics.html" class="nav-text">Графика</a>
+            <a href="date_and_time.html" class="nav-text">Дата и время</a>
+        </div>
+    </div>
+    <div id="main">
+        <p class="function-text">Сервис для замены пробелов на табуляции и обратно<br>без изменения внешнего вида текста, размер отступа табуляции настраивается</p>
+        <div class="card">
+            <div class="inputs">
+                <textarea class="input-text"></textarea>
+            </div>
+            <div class="radio-buttons">
+                <p class="main-radio-button-text">Выберите размер табуляции:</p>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="tab-size" value="2" checked>
+                        <span>2</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="tab-size" value="4">
+                        <span>4</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="tab-size" value="8">
+                        <span>8</span>
+                    </label>
+                </div>
+                <div class="buttons">
+                    <button class="space-tab" onclick="fromSpaceToTab()">Пробелы → Tab</button>
+                    <button class="space-tab" onclick="fromTabToSpace()">Tab → Пробелы</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<script src="script_text_processing.js"></script>
+</body>
+</html>

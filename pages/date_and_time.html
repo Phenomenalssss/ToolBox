@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Сервис распределения ресурсов по дням">
+    <title>ToolBox — Дата и время</title>
+
+    <link rel="stylesheet" href="style_date_and_time.css">
+    <link rel="icon" href="../image/logo.png" type="image/png">
+
+    <script src="script_date_and_time.js" defer></script>
+</head>
+
+<body>
+
+    <div class="glow-circle"></div>
+
+    <!-- ШАПКА -->
+    <header id="header">
+        <a href="../main.html" class="logo-and-text">
+            <img src="../image/logo.png" class="logo" alt="ToolBox">
+            <h1 class="title">ToolBox</h1>
+        </a>
+
+        <div id="navigator">
+            <a href="text_processing.html" class="nav-text">Обработка текста</a>
+            <a href="mathematics_and_statistics.html" class="nav-text">Математика и статистика</a>
+            <a href="web_design.html" class="nav-text">Web-дизайн</a>
+            <a href="random.html" class="nav-text">Случайная генерация</a>
+            <a href="graphics.html" class="nav-text">Графика</a>
+        </div>
+    </header>
+
+
+    <!-- НАЗВАНИЕ СТРАНИЦЫ -->
+    <div class="function-text">
+        Распределение ресурсов
+    </div>
+
+
+    <!-- ОСНОВНАЯ ЧАСТЬ -->
+    <main id="main">
+
+        <!-- ЛЕВАЯ КАРТОЧКА -->
+        <section class="card resources-card">
+
+            <div class="card-heading">
+                <h2>Ресурсы</h2>
+                <span id="resources-count">6 номеров</span>
+            </div>
+
+            <div class="resource-list" id="resource-list">
+
+                <div class="resource-item selected" data-room="101">
+                    <div class="resource-icon">101</div>
+                    <div class="resource-info">
+                        <span class="resource-name">Стандарт</span>
+                        <span class="resource-description">2 места · 1 этаж</span>
+                    </div>
+                    <span class="resource-status free">Свободен</span>
+                </div>
+
+                <div class="resource-item" data-room="102">
+                    <div class="resource-icon">102</div>
+                    <div class="resource-info">
+                        <span class="resource-name">Стандарт</span>
+                        <span class="resource-description">2 места · 1 этаж</span>
+                    </div>
+                    <span class="resource-status occupied">Занят</span>
+                </div>
+
+                <div class="resource-item" data-room="201">
+                    <div class="resource-icon">201</div>
+                    <div class="resource-info">
+                        <span class="resource-name">Комфорт</span>
+                        <span class="resource-description">3 места · 2 этаж</span>
+                    </div>
+                    <span class="resource-status free">Свободен</span>
+                </div>
+
+                <div class="resource-item" data-room="202">
+                    <div class="resource-icon">202</div>
+                    <div class="resource-info">
+                        <span class="resource-name">Комфорт</span>
+                        <span class="resource-description">3 места · 2 этаж</span>
+                    </div>
+                    <span class="resource-status occupied">Занят</span>
+                </div>
+
+                <div class="resource-item" data-room="301">
+                    <div class="resource-icon">301</div>
+                    <div class="resource-info">
+                        <span class="resource-name">Люкс</span>
+                        <span class="resource-description">4 места · 3 этаж</span>
+                    </div>
+                    <span class="resource-status free">Свободен</span>
+                </div>
+
+                <div class="resource-item" data-room="302">
+                    <div class="resource-icon">302</div>
+                    <div class="resource-info">
+                        <span class="resource-name">Люкс</span>
+                        <span class="resource-description">4 места · 3 этаж</span>
+                    </div>
+                    <span class="resource-status free">Свободен</span>
+                </div>
+
+            </div>
+
+            <button class="main-action" id="add-resource">
+                + Добавить номер
+            </button>
+
+        </section>
+
+
+        <!-- ЦЕНТРАЛЬНАЯ КАРТОЧКА -->
+        <section class="card calendar-card">
+
+            <div class="calendar-header">
+
+                <div>
+                    <h2>Календарь занятости</h2>
+                    <p class="calendar-subtitle">
+                        Распределение номеров по дням
+                    </p>
+                </div>
+
+                <div class="month-navigation">
+                    <button id="prev-month" class="arrow-button">‹</button>
+                    <span id="current-month"></span>
+                    <button id="next-month" class="arrow-button">›</button>
+                </div>
+
+            </div>
+
+
+            <!-- ЛЕГЕНДА -->
+            <div class="calendar-legend">
+                <span><i class="legend-dot free-dot"></i> Свободно</span>
+                <span><i class="legend-dot occupied-dot"></i> Занято</span>
+                <span><i class="legend-dot selected-dot"></i> Выбрано</span>
+            </div>
+
+
+            <!-- ТАБЛИЦА -->
+            <div class="calendar-wrapper">
+
+                <table id="calendar-table">
+
+                    <thead>
+                        <tr id="calendar-head">
+                            <th class="room-column">Номер</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="calendar-body">
+                        <!-- Заполняется JavaScript -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="calendar-footer">
+                <span>Один столбец — одни сутки</span>
+                <span id="calendar-hint">Выберите дату в календаре</span>
+            </div>
+
+        </section>
+
+
+        <!-- ПРАВАЯ КАРТОЧКА -->
+        <section class="card booking-card">
+
+            <div class="card-heading">
+                <h2>Бронирование</h2>
+                <span class="booking-icon">▦</span>
+            </div>
+
+
+            <div class="selected-resource">
+                <span class="field-label">Выбранный номер</span>
+
+                <div class="selected-room">
+                    <span id="selected-room-number">101</span>
+                    <span id="selected-room-type">Стандарт</span>
+                </div>
+
+                <span id="selected-room-status" class="resource-status free">
+                    Свободен
+                </span>
+            </div>
+
+
+            <div class="booking-form">
+
+                <div class="form-group">
+                    <label for="guest-name">Имя гостя</label>
+                    <input
+                        type="text"
+                        id="guest-name"
+                        placeholder="Введите имя"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="check-in">Дата заезда</label>
+                    <input type="date" id="check-in">
+                </div>
+
+                <div class="form-group">
+                    <label for="check-out">Дата выезда</label>
+                    <input type="date" id="check-out">
+                </div>
+
+                <div class="booking-summary">
+                    <span>Продолжительность</span>
+                    <strong id="booking-days">— суток</strong>
+                </div>
+
+                <button class="main-action" id="book-button">
+                    Забронировать
+                </button>
+
+                <button class="secondary-action" id="cancel-button">
+                    Отменить бронирование
+                </button>
+
+            </div>
+
+            <div class="booking-message" id="booking-message">
+                Выберите номер и даты для бронирования
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Конструктор HTML-таблиц">
+    <title>ToolBox</title>
+    <link rel="stylesheet" href="style_web_design.css">
+    <link rel="icon" href="../image/logo.png" type="image/png">
+</head>
+<body>
+    <div class="glow-circle"></div>
+
+    <div id="header">
+        <a href="../main.html" class="logo-and-text">
+            <img src="../image/logo.png" class="logo" alt="Logo">
+            <p class="title">ToolBox</p>
+        </a>
+
+        <div id="navigator">
+            <a href="text_processing.html" class="nav-text">Обработка текста</a>
+            <a href="mathematics_and_statistics.html" class="nav-text">Математика и статистика</a>
+            <a href="random.html" class="nav-text">Случайная генерация</a>
+            <a href="graphics.html" class="nav-text">Графика</a>
+            <a href="date_and_time.html" class="nav-text">Дата и время</a>
+        </div>
+    </div>
+
+    <p class="function-text">Конструктор HTML-таблиц</p>
+
+    <div id="main">
+
+        <!-- Настройки -->
+        <div class="card settings-card">
+            <p class="card-title">Настройки таблицы</p>
+
+            <div class="setting-group">
+                <label for="rows">Количество строк</label>
+                <input type="number" id="rows" class="field" min="1" max="30" value="4">
+            </div>
+
+            <div class="setting-group">
+                <label for="columns">Количество столбцов</label>
+                <input type="number" id="columns" class="field" min="1" max="15" value="3">
+            </div>
+
+            <button class="action" id="create-table">Создать таблицу</button>
+
+            <div class="divider"></div>
+
+            <p class="card-subtitle">Управление таблицей</p>
+
+            <div class="button-grid">
+                <button class="small-action" id="add-row">+ Строка</button>
+                <button class="small-action" id="add-column">+ Столбец</button>
+                <button class="small-action" id="remove-row">− Строка</button>
+                <button class="small-action" id="remove-column">− Столбец</button>
+            </div>
+
+            <button class="clear-action" id="clear-table">Очистить таблицу</button>
+        </div>
+
+        <!-- Редактор -->
+        <div class="card editor-card">
+            <p class="card-title">Редактор таблицы</p>
+
+            <div class="table-container">
+                <table id="editor-table"></table>
+            </div>
+
+            <div class="divider"></div>
+
+            <p class="card-subtitle">Оформление</p>
+
+            <div class="style-settings">
+                <div class="color-setting">
+                    <label for="border-color">Цвет границ</label>
+                    <input type="color" id="border-color" value="#6366ff">
+                </div>
+
+                <div class="color-setting">
+                    <label for="header-color">Цвет заголовка</label>
+                    <input type="color" id="header-color" value="#0000ff">
+                </div>
+
+                <div class="color-setting">
+                    <label for="cell-color">Цвет ячеек</label>
+                    <input type="color" id="cell-color" value="#0f0f19">
+                </div>
+
+                <div class="setting-group">
+                    <label for="border-width">Толщина границ</label>
+                    <input type="number" id="border-width" class="field" min="0" max="10" value="1">
+                </div>
+            </div>
+
+            <div class="alignment">
+                <label for="text-align">Выравнивание текста</label>
+                <select id="text-align" class="field">
+                    <option value="left">По левому краю</option>
+                    <option value="center" selected>По центру</option>
+                    <option value="right">По правому краю</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Экспорт -->
+        <div class="card export-card">
+            <p class="card-title">Экспорт</p>
+
+            <p class="card-subtitle">HTML-код</p>
+
+            <textarea id="html-code" readonly
+                placeholder="Здесь появится HTML-код таблицы..."></textarea>
+
+            <button class="action" id="generate-html">
+                Сгенерировать HTML
+            </button>
+
+            <button class="small-action" id="copy-html">
+                Копировать HTML-код
+            </button>
+
+            <button class="small-action" id="download-html">
+                Скачать HTML
+            </button>
+
+            <div class="divider"></div>
+
+            <p class="card-subtitle">Excel</p>
+
+            <p class="description">
+                Сохрани созданную таблицу в формате Excel (.xlsx).
+            </p>
+
+            <button class="excel-action" id="export-excel">
+                Скачать Excel
+            </button>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+    <script src="script_web_design.js"></script>
+</body>
+</html>
