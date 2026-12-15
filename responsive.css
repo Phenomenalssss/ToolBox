@@ -1,0 +1,349 @@
+/* ==========================================================
+   ToolBox — единый адаптивный слой для всех страниц
+   Подключать ПОСЛЕ основного CSS каждой страницы.
+   ========================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+/* Страница растёт вместе с контентом и скроллится целиком (без вложенного скролла в body) */
+html { min-width: 320px; width: 100%; height: auto; min-height: 100%; overflow-x: hidden; background-color: #000; }
+body { min-width: 320px; width: 100%; height: auto; min-height: 100vh; overflow-x: clip; background-color: #000; }
+img, svg, video, canvas { max-width: 100%; }
+input, textarea, select, button { max-width: 100%; font: inherit; }
+#header, #main, #navigator, .card, .card-one, .card-two { min-width: 0; }
+.glow-circle { pointer-events: none; }
+
+/* ----------------------------------------------------------
+   Единая шапка для ВСЕХ страниц (идентична на главной и внутренних).
+   Перекрывает разные высоты/отступы из CSS отдельных страниц.
+   ---------------------------------------------------------- */
+#header {
+  box-sizing: border-box;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  height: auto;
+  min-height: 90px;
+  padding: 10px 40px;
+  gap: 12px;
+}
+/* На главной в шапке только логотип — по центру */
+#header:not(:has(#navigator)) { justify-content: center; }
+
+.logo-and-text { display: flex; align-items: center; flex-shrink: 0; text-decoration: none; }
+.logo {
+  width: 70px;
+  height: 70px;
+  max-width: none;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+.title {
+  margin: 0 0 0 10px;
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #fff;
+  font-family: "Montserrat", sans-serif;
+}
+#navigator {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 20px;
+  margin: 0;
+}
+.nav-text { display: block; margin: 0; font-size: 16px; white-space: nowrap; }
+
+/* Заголовок под шапкой — одинаковый на всех страницах */
+.function-text {
+  position: relative;
+  z-index: 2;
+  height: auto;
+  margin: 0 0 18px;
+  padding: 0 12px;
+  font-size: 21px;
+  font-weight: 300;
+  line-height: 1.35;
+  text-align: center;
+  color: #fff;
+  font-family: "Montserrat", sans-serif;
+}
+
+/* Небольшие ноутбуки и планшеты в альбомной ориентации */
+@media (max-width: 1150px) {
+  #header { padding: 10px 22px; flex-wrap: wrap; }
+  #navigator { width: 100%; justify-content: center; gap: 8px 18px; }
+  .nav-text { font-size: 14px; white-space: normal; text-align: center; }
+  .function-text { font-size: 19px; }
+
+  /* Главная: плитки в 3 колонки вместо одной длинной строки */
+  .card-container {
+    flex-wrap: wrap;
+    max-width: 820px;
+    margin: 10px auto 0;
+    padding: 16px 20px 28px;
+    gap: 16px;
+  }
+  .card-container .card { width: calc((100% - 32px) / 3); height: 180px; }
+  .card-image { width: 120px; height: 120px; object-fit: cover; }
+
+  /* Страницы с тремя панелями: боковые панели сверху,
+     рабочая область — отдельной строкой снизу. */
+  #main:has(.settings-card),
+  #main:has(.resources-card),
+  #main:has(.canvas-card) {
+    height: auto;
+    min-height: 0;
+    grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.4fr);
+    grid-auto-rows: auto;
+    padding: 0 22px 24px;
+    align-items: stretch;
+  }
+  #main:has(.settings-card) .result-card,
+  #main:has(.settings-card) .export-card,
+  #main:has(.resources-card) .booking-card,
+  #main:has(.canvas-card) .info-card {
+    grid-column: 1 / -1;
+  }
+  #main:has(.settings-card) .result-card,
+  #main:has(.resources-card) .booking-card,
+  #main:has(.canvas-card) .info-card { min-height: 220px; }
+
+  /* Калькулятор дробей: карточки друг под другом, содержимое масштабируется */
+  #main:has(.card-one) {
+    height: auto;
+    min-height: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 0 20px 28px;
+  }
+  .card-one, .card-two {
+    width: min(100%, 900px);
+    height: auto;
+    min-height: 0;
+    flex: none;
+    gap: 18px;
+    padding: 20px 14px;
+    box-sizing: border-box;
+  }
+  .card-one .main-radio-button-text { margin: 0; text-align: center; }
+  .card-one .radio-buttons, .card-one .radio-group { width: 100%; margin-top: 0; }
+  .card-one .functions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+  }
+  .card-one .radio-option { min-width: 0; display: block; }
+  .card-one .radio-option span {
+    width: 100%;
+    height: 64px;
+    padding: 6px;
+    box-sizing: border-box;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  .card-two .buttons { margin-top: 0; width: 100%; justify-content: center; }
+  .card-two .action { width: 100%; max-width: 700px; }
+  /* Строка дробей масштабируется целиком (вместе со всеми сдвигами) */
+  .fractions { flex-wrap: nowrap; flex-shrink: 0; margin-left: 40px; zoom: .98; }
+
+  /* Страница обработки текста */
+  #main:has(.inputs) { height: auto; min-height: 0; padding: 0 20px 28px; }
+  #main:has(.inputs) > .card {
+    width: min(100%, 900px);
+    height: auto;
+    min-height: 0;
+    padding: 24px;
+    gap: 28px;
+    box-sizing: border-box;
+  }
+  .inputs { flex: 1 1 0; min-width: 0; }
+  .input-text { width: 100%; height: 280px; }
+  .radio-buttons { flex: 0 1 auto; min-width: 0; text-align: center; }
+  .buttons { flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+  .space-tab { width: auto; min-width: 150px; padding: 0 16px; }
+}
+
+/* Масштаб строки дробей подбирается под ширину экрана */
+@media (max-width: 940px) { .fractions { zoom: .93; } }
+@media (max-width: 860px) { .fractions { zoom: .84; } }
+@media (max-width: 780px) { .fractions { zoom: .78; } }
+@media (max-width: 700px) { .fractions { zoom: .68; } }
+@media (max-width: 620px) { .fractions { zoom: .59; } }
+@media (max-width: 540px) { .fractions { zoom: .50; } }
+@media (max-width: 470px) { .fractions { zoom: .42; } }
+@media (max-width: 400px) { .fractions { zoom: .36; } }
+@media (max-width: 350px) { .fractions { zoom: .32; } }
+
+/* Телефоны и узкие планшеты */
+@media (max-width: 760px) {
+  #header {
+    min-height: 0;
+    padding: 14px 14px 12px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+  .logo-and-text { justify-content: center; }
+  .logo { width: 52px; height: 52px; }
+  .title { font-size: 26px; margin-left: 8px; }
+  #navigator {
+    width: 100%;
+    padding: 4px 0;
+    justify-content: center;
+    gap: 9px 14px;
+  }
+  .nav-text { font-size: 12px; line-height: 1.35; white-space: normal; }
+  .function-text {
+    margin: 8px 8px 16px;
+    padding: 0 5px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  /* На телефоне карточки идут вертикально, без фиксированной высоты. */
+  #main,
+  #main:has(.settings-card),
+  #main:has(.resources-card),
+  #main:has(.canvas-card),
+  #main:has(.card-one),
+  #main:has(.inputs) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 0 13px 24px;
+    gap: 14px;
+  }
+  #main > .card,
+  #main > .card-one,
+  #main > .card-two {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 16px;
+    border-radius: 18px;
+    overflow: visible;
+    gap: 14px;
+  }
+  #main .settings-card,
+  #main .result-card,
+  #main .dictionary-card,
+  #main .editor-card,
+  #main .export-card,
+  #main .canvas-card,
+  #main .info-card,
+  #main .resources-card,
+  #main .calendar-card,
+  #main .booking-card {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+  .card-title { font-size: 16px; }
+  .card-subtitle { line-height: 1.4; }
+
+  /* Обработка текста */
+  #main:has(.inputs) > .card { flex-direction: column; align-items: stretch; gap: 18px; }
+  .inputs { width: 100%; min-width: 0; }
+  .input-text { display: block; width: 100%; max-width: 100%; height: 230px; min-height: 180px; }
+  .radio-buttons, .radio-group, .buttons { width: 100%; }
+  .radio-group, .buttons { flex-wrap: wrap; }
+  .radio-option span { min-width: 54px; height: auto; min-height: 42px; padding: 10px; }
+  .space-tab { min-height: 42px; }
+
+  /* Поля, кнопки и формы не должны вылезать за карточки */
+  .field, .setting-group, .form-group, .color-setting, .style-settings { min-width: 0; max-width: 100%; }
+  .action, .small-action, .main-action, .secondary-action, .excel-action, .clear-action {
+    min-height: 40px;
+    max-width: 100%;
+  }
+  .button-grid { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  input, textarea, select { min-width: 0; }
+
+  /* Таблица конструктора и календарь сохраняют читаемую ширину:
+     прокручивается их область, а не вся страница. */
+  .table-container, .calendar-wrapper {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .table-container table { min-width: 520px; }
+  #calendar-table { min-width: 520px; }
+  .calendar-header, .calendar-footer, .calendar-legend, .month-navigation {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  .resource-list { max-height: 280px; overflow-y: auto; }
+
+  /* Фракталы: canvas масштабируется в пределах карточки */
+  #canvas-container { width: 100%; max-width: 100%; min-width: 0; overflow: auto; }
+  #fractal-canvas { display: block; max-width: 100%; height: auto; }
+  .canvas-header, .canvas-footer { flex-wrap: wrap; gap: 10px; }
+
+  /* Калькулятор дробей на телефоне */
+  .card-one .functions { gap: 8px; }
+  .card-one .radio-option span { height: 58px; font-size: 12px; padding: 4px; }
+  .card-two { padding: 16px 0; overflow: hidden; }
+  .card-two .buttons { padding: 0 16px; box-sizing: border-box; }
+
+  /* Главная страница */
+  .main-text { font-size: clamp(25px, 6vw, 36px); line-height: 1.1; padding: 0 12px; }
+  .sub-text { font-size: 15px; line-height: 1.5; margin: 0 12px; }
+  .card-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 14px; margin: 10px 0 0; max-width: none; }
+  .card-container .card { width: 100%; height: auto; min-height: 145px; padding: 12px; }
+  .card-image { width: min(100%, 120px); height: auto; aspect-ratio: 1; object-fit: cover; }
+  .card:hover { transform: none; }
+}
+
+/* Узкие смартфоны */
+@media (max-width: 420px) {
+  #header { padding-inline: 10px; }
+  #navigator { gap: 8px 10px; }
+  .nav-text { font-size: 11px; }
+  .card-one .radio-option span { font-size: 11px; }
+  #main, #main:has(.settings-card), #main:has(.resources-card), #main:has(.canvas-card), #main:has(.card-one), #main:has(.inputs) { padding-inline: 9px; }
+  #main > .card, #main > .card-one, #main > .card-two { padding: 13px; }
+  .card-container { grid-template-columns: 1fr; }
+  .card-container .card { min-height: 125px; }
+  .button-grid { grid-template-columns: 1fr; }
+  .calendar-header { align-items: flex-start; }
+}
+
+/* Телефон в альбомной ориентации: компактная шапка, чтобы не съедала экран */
+@media (max-height: 520px) and (orientation: landscape) {
+  #header { min-height: 0; padding: 8px 20px; gap: 6px 16px; flex-wrap: wrap; }
+  #header:not(:has(#navigator)) { padding-block: 10px; }
+  .logo { width: 44px; height: 44px; }
+  .title { font-size: 22px; margin-left: 8px; }
+  #navigator { width: auto; flex: 1 1 auto; justify-content: flex-end; gap: 6px 16px; }
+  .nav-text { font-size: 12px; }
+  .function-text { font-size: 16px; margin-bottom: 10px; }
+  .main-text { font-size: 28px; }
+  .sub-text { font-size: 14px; }
+  .card-container .card { height: 150px; }
+  .card-image { width: 90px; height: 90px; margin-top: 6px; }
+  .input-text { height: 200px; }
+}
+
+/* Невысокие окна ноутбуков: разрешаем прокрутку вместо обрезания контента. */
+@media (max-height: 720px) and (min-width: 761px) {
+  body { min-height: 100vh; overflow-y: auto; }
+  #main { min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

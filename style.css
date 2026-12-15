@@ -21,7 +21,7 @@ body, html {
 }
 
 #header {
-    height: 10%;
+    min-height: 90px;
     display: flex;
     flex-direction: row;
     padding: 15px;
@@ -47,7 +47,9 @@ body, html {
 }
 
 .logo {
-    height: 100%;
+    width: 70px; 
+    height: 70px; 
+    object-fit: contain;
     z-index: 2;
     transition: all 0.3s ease;
 }
